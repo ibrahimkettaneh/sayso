@@ -1,0 +1,67 @@
+{
+  "expo": {
+    "name": "Sayso",
+    "slug": "aac-your-voice",
+    "version": "0.9.0",
+    "orientation": "default",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "dev.aac.communication"
+    },
+    "android": {
+      "package": "dev.aac.communication",
+      "versionCode": 8,
+      "permissions": [],
+      "blockedPermissions": [
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.SYSTEM_ALERT_WINDOW"
+      ],
+      "allowBackup": true,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/icon-foreground.png",
+        "backgroundColor": "#214f40"
+      }
+    },
+    "plugins": [
+      [
+        "expo-audio",
+        {
+          "recordAudioAndroid": true,
+          "enableBackgroundRecording": false,
+          "enableBackgroundPlayback": false
+        }
+      ],
+      "expo-secure-store",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow $(PRODUCT_NAME) to use photos you choose for your word tiles.",
+          "cameraPermission": "Allow $(PRODUCT_NAME) to take a photo so it can point to matching tiles. Used only when you tap the camera button.",
+          "microphonePermission": "Allow $(PRODUCT_NAME) to hear the person you are talking with, only while Listening is switched on."
+        }
+      ],
+      "expo-status-bar",
+      [
+        "expo-speech-recognition",
+        {
+          "microphonePermission": "Allow $(PRODUCT_NAME) to hear the person you are talking with, only while Listening is switched on.",
+          "speechRecognitionPermission": "Allow $(PRODUCT_NAME) to turn the other person's speech into text on this device.",
+          "androidSpeechServicePackages": [
+            "com.google.android.googlequicksearchbox",
+            "com.google.android.as"
+          ]
+        }
+      ],
+      "./plugins/with-sayso-android"
+    ],
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "favicon": "./assets/icon.png"
+    },
+    "scheme": "sayso",
+    "icon": "./assets/icon.png"
+  }
+}

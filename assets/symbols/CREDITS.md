@@ -1,0 +1,343 @@
+# Vocabulary and symbol credits
+
+## communikate20: CommuniKate 20
+
+Boards: CommuniKate Top Page set, 96 boards, by Kate McCallum (CC By-NC-SA, http://creativecommons.org/licenses/by-nc-sa/3.0/).
+
+Symbols, by author and licence (number of uses):
+
+- Paxtoncrafts Charitable Trust (CC BY-SA): 883
+- Sergio Palao (CC BY-NC-SA): 396
+- Sclera (CC BY-NC): 60
+- Keyamoon (CC By 3.0): 11
+- Unknown Designer (public domain): 5
+- Sergey Bakin (CC BY-SA): 3
+- Anthony Bresset (CC BY-SA): 2
+- Adam James (CC BY-SA): 2
+- Reuben (public domain): 1
+- Márcio Duarte (CC BY-SA): 1
+- Daniel Bruce (CC By-SA 3.0): 1
+- Ema Dimitrova (CC BY-SA): 1
+- Alex WaZa (CC BY-SA): 1
+- Rémy Médard (CC BY-SA): 1
+- Jonathan K (CC BY-SA): 1
+- CoughDrop (CC By): 1
+- Daxx Longaphie (CC BY-SA): 1
+- Marco Olgio (public domain): 1
+- DesignContest (CC By): 1
+- Renaud Mignerey (CC BY-SA): 1
+- Unknown (public domain): 1
+- CO. Department of Health Care Policy and Financing (public domain): 1
+- Yo Szczepanska (CC BY-SA): 1
+- Michael Zenaty (CC BY-SA): 1
+- Megan Strickland (public domain): 1
+
+## vocalflair40: Vocal Flair 40
+
+Boards: Vocal Flair 40 set, 95 boards, by OpenAAC (CC By, https://creativecommons.org/licenses/by/4.0/).
+
+Symbols, by author and licence (number of uses):
+
+- Sergio Palao (CC BY-NC-SA): 1384
+- Paxtoncrafts Charitable Trust (CC BY-SA): 310
+- Twitter. Inc. (CC BY): 68
+- CoughDrop (CC By): 38
+- Magicon (CC By): 23
+- Sclera (CC BY-NC): 22
+- Pundimon (CC By): 17
+- Keyamoon (CC By 3.0): 16
+- Unknown Designer (public domain): 15
+- Daniel Bruce (CC By-SA 3.0): 9
+- Mada, HMC and University of Southampton (CC BY-SA): 9
+- Arthur Shlain (CC By): 7
+- Gregor Cresnar (CC By): 6
+- DesignContest (CC By): 6
+- Bruno Gätjens González (CC BY-SA): 5
+- Oliviu Stoian (CC By): 5
+- Becris (CC By): 5
+- BomSymbol (CC By): 5
+- mungang kim (CC By): 5
+- Friedemann A (CC By): 4
+- Bakunetsu Kaito (CC By): 4
+- Edward Boatman (CC BY-SA): 4
+- Iconathon (public domain): 4
+- Blake Thompson (CC By): 3
+- Anniken & Andreas (CC By): 3
+- Márcio Duarte (CC BY-SA): 3
+- M.J. Moneymaker (CC By): 3
+- Sean Maldjian (CC By): 3
+- Samuel Dion-Girardeau (CC BY-SA): 3
+- Andreea Laura Parlafes (CC By): 3
+- Adrien Coquet (CC By): 3
+- addylord (public domain): 3
+- Leszek Pietrzak (CC By): 3
+- Joey Edwards (CC By): 3
+- Luboš Volkov (CC BY-SA): 3
+- LanguageCraft (CC BY-NC-SA): 3
+- Sirea (CC By): 3
+- ProSymbols (CC By): 3
+- Hea Poh Lin (CC By): 3
+- Dan Hetteix (CC By): 3
+- Brandon Shields (CC By): 3
+- Luis Prado (CC By): 3
+- Moh Kamaru (CC BY-SA): 2
+- Abraham (CC By): 2
+- Cristina Gallego (CC BY-SA): 2
+- Paco Trujillo (CC By): 2
+- Francesco Zaccaria (public domain): 2
+- PixelKit (CC By): 2
+- Shane Herzog (public domain): 2
+- Michael Zenaty (CC BY-SA): 2
+- Miguel C Balandrano (CC By): 2
+- Tawny Whatmore (CC By): 2
+- P.J. Onori (CC BY-SA): 2
+- Chanut is Industries (CC By): 2
+- Chameleon Design (CC By): 2
+- Robert A. Di Ieso (CC By): 2
+- Juan Pablo Bravo (CC By): 2
+- Luis Prado (CC BY-SA): 2
+- nikki rodriguez (CC BY-SA): 2
+- Made by Made (CC By): 2
+- H Alberto Gongora (CC By): 2
+- Jamison Wieser (CC By): 2
+- Hand-Drawn Goods (CC By): 2
+- Gan Khoon Lay (CC By): 2
+- AFY Studio (CC By): 2
+- Creative Freedom (CC By-ND): 2
+- Barrizon (CC By): 2
+- Silvia Herrera (CC By): 2
+- Rockicon (CC By): 2
+- Wilson Joseph (CC BY-SA): 2
+- Proycontec (CC By): 2
+- Bernar  Novalyi (CC By): 2
+- Jakub Ukrop (public domain): 2
+- James Fenton (CC BY-SA): 2
+- Aha-Soft (CC By): 2
+- Simon Child (CC BY-SA): 2
+- Fabrice VAN NEER (CC By): 2
+- Mike Rowe (CC By): 2
+- Loudoun Design Co. (CC By): 2
+- P.J. Onori (CC By-SA 3.0): 2
+- lastspark (CC By): 2
+- Sumana Chamrunworakiat (CC By): 2
+- i cons (CC By): 2
+- Ema Dimitrova (CC BY-SA): 2
+- Vectors Market (CC By): 2
+- Giovanny (CC By): 2
+- Adam Parry (CC By): 2
+- Symbolon (CC By): 2
+- anbileru adaleru (CC By): 2
+- Lisa Krymova (CC By): 2
+- Wayne Middleton (CC BY-SA): 1
+- unlimicon (CC By): 1
+- Vladimir Belochkin (CC By): 1
+- Swetha Ramaswamy (CC BY-SA): 1
+- Endre Samson Kiss (public domain): 1
+- Icons Pusher (CC BY-SA): 1
+- Icon Island (CC By): 1
+- Karthik Srinivas (CC By): 1
+- Oksana Latysheva (CC By): 1
+- Davo Sime (CC By): 1
+- Jolan Soens (CC By): 1
+- Lance Knadle (CC By): 1
+- david lopez (CC BY-SA): 1
+- Jamison Wieser (public domain): 1
+- Numero Uno (CC By): 1
+- Saman Bemel-Benrud (public domain): 1
+- Ilsur Aptukov (CC BY-SA): 1
+- Dennis Timmermann (CC BY-SA): 1
+- Joris Hoogendoorn (CC BY-SA): 1
+- Kyle Wagg (CC By): 1
+- Xinh Studio (CC By): 1
+- Alexandr Cherkinsky (CC By): 1
+- Blair Adams (CC By): 1
+- Royyan Wijaya (CC By): 1
+- Andreas (CC By): 1
+- Joe Aimonetti (CC BY-SA): 1
+- irene hoffman (CC BY-SA): 1
+- Eucalyp (CC By): 1
+- Pumpkin Juice (CC By): 1
+- Till Teenck (CC By): 1
+- Ilya Kolbin (CC By): 1
+- Edwin Prayogi M (CC By): 1
+- Eric Benoit (CC By): 1
+- Aleksandr Vector (CC By): 1
+- Bohdan Burmich (CC BY-SA): 1
+- Carla Dias (CC By): 1
+- Romeo Barreto (public domain): 1
+- Alex WaZa (CC BY-SA): 1
+- Benni (CC BY-SA): 1
+- A.M. Briganti (CC BY-SA): 1
+- Filippo Camedda (CC BY-SA): 1
+- il Capitano (CC By): 1
+- Ron Scott (CC By): 1
+- factor[e] design initiative (CC BY-SA): 1
+- Humberto Pornaro (CC BY-SA): 1
+- Anas Ramadan (public domain): 1
+- David Marsh (CC By): 1
+- Alena (CC By): 1
+- Jono Freeman (CC By): 1
+- Stepan Voevodin (CC By): 1
+- Focus Lab (CC By): 1
+- kokiri studio (CC By): 1
+- Marwa Boukarim (public domain): 1
+- Anna Evans (CC BY-SA): 1
+- Scott Lewis (CC BY-SA): 1
+- Alexandr Lavreniuk (CC By): 1
+- Ann Pesut (CC BY-SA): 1
+- Alex Muravev (CC By): 1
+- Jonathan Gibson (CC BY-SA): 1
+- Jake Dunham (CC BY-SA): 1
+- Jule Steffen & Matthias Schmidt (CC BY-SA): 1
+- Brian Oppenlander (CC BY-SA): 1
+- Kevin Kwok (CC BY-SA): 1
+- George Patterson (CC BY-SA): 1
+- Liane Kirschner (CC By): 1
+- Dan Christopher (CC By): 1
+- Visual Glow (CC By): 1
+- Lian Lima (public domain): 1
+- Dabid J. Pascual (CC By): 1
+- Andrew Doane (CC By): 1
+- Modik (public domain): 1
+- Joe Harrison (CC BY-SA): 1
+- Kwesi Phillips (CC By): 1
+- Björn Andersson (CC BY-SA): 1
+- parkjisun (CC By): 1
+- Creaticca Creative Agency (CC By): 1
+- WallpaperFX (CC By): 1
+- Olivier Guin (CC BY-SA): 1
+- Kokopako (CC BY-SA): 1
+- Martha Ormiston (CC BY-SA): 1
+- Claire Jones (CC BY-SA): 1
+- Richard Zeid (CC BY-SA): 1
+- Aaron P. Brown (CC BY-SA): 1
+- Tim Reiter (CC By): 1
+- Piotrek Chuchla (CC BY-SA): 1
+- Dmitry Baranovskiy (CC BY-SA): 1
+- Petai Jantrapoon (CC By): 1
+- david lopez (public domain): 1
+- SPJDR (CC BY-SA): 1
+- Ed Harrison (CC BY-SA): 1
+- Tomas Knopp (CC By): 1
+- Hailey Papworth (CC By): 1
+- Claudio Gomboli (CC BY-SA): 1
+- Boris Kiselev (public domain): 1
+- Sportsbetting Spot (CC By): 1
+- Andrey Vasiliev (CC By): 1
+- Regan Warner (CC BY-SA): 1
+- Jardson Araújo (CC BY-SA): 1
+- Curve (CC By): 1
+- Noémi Farkas (CC BY-SA): 1
+- Rémy Médard (CC BY-SA): 1
+- Mourad Mokrane (CC By): 1
+- Nate Eul (CC BY-SA): 1
+- Mariagloria Posani (CC BY-SA): 1
+- Laura Beggs (CC BY-SA): 1
+- Jens Tärning (CC BY-SA): 1
+- Monika Ciapala (CC BY-SA): 1
+- Fellipe Camara (CC BY-SA): 1
+- OCHA Visual Information Unit (public domain): 1
+- Blake Thompson (CC BY-SA): 1
+- Pham Thi Dieu Linh (CC BY-SA): 1
+- Marie-Louise Merser (CC By): 1
+- Hector (CC By): 1
+- Made (CC By): 1
+- Alexander Smith (CC By): 1
+- chiara galli (CC By): 1
+- Lauren Manninen (CC By): 1
+- Felix Westphal (CC By): 1
+- Lemon Liu (CC BY-SA): 1
+- Makarenko Andrey (CC By): 1
+- Austin Condiff (CC By): 1
+- Nikhil (CC By): 1
+- Jennifer Zhang (CC By): 1
+- Andrew McKinley (CC By): 1
+- Tommy Lau (CC BY-SA): 1
+- Luis Prado (public domain): 1
+- Mirko Velimirovic (CC By): 1
+- Severino Ribecca (CC By): 1
+- Nikita Tcherednikov (CC By): 1
+- Ryzhkov Anton (CC BY-SA): 1
+- Cris Dobbins (CC BY-SA): 1
+- Ivan Colic (CC By): 1
+- Andrew Forrester (CC BY-SA): 1
+- KEN MURRAY (CC By): 1
+- Thomas Le Bas (CC BY-SA): 1
+- James Keuning (public domain): 1
+- Suji (CC By): 1
+- TheDesignInspiration (CC By): 1
+- Kirby Wu (CC By): 1
+- Matt Brooks (public domain): 1
+- Julie Reyes Villalta (CC By): 1
+- Aldric Rodríguez (CC By): 1
+- Hopkins (CC By): 1
+- Rflor (CC By): 1
+- PetalArt (Tania) (CC By): 1
+- Eliza Gutiérrez (public domain): 1
+- Rohan Gupta (CC By): 1
+- Kidiladon (CC By): 1
+- IconDots (CC By): 1
+- Milky - Digital innovation (CC By): 1
+- iconsmind.com (CC By): 1
+- Daniele Catalanotto (CC By): 1
+- deadtype (CC BY-SA): 1
+- Simon Child (CC By): 1
+- NAMI A (CC By): 1
+- Stanislav Levin (CC BY-SA): 1
+- Nicolas Molès (CC BY-SA): 1
+- Chance Smith (CC BY-SA): 1
+- Sergey Demushkin (CC By): 1
+- Richard Cordero (CC By): 1
+- Tiago Rodrigues (CC BY-SA): 1
+- Peacock Dream (CC BY-SA): 1
+- Maureen Placente (CC BY-SA): 1
+- Helen Tseng (CC BY-SA): 1
+- Ben Cooling (CC BY-SA): 1
+- nicole forgione (CC BY-SA): 1
+- Christy Presler (CC BY-SA): 1
+- Iconic (CC By): 1
+- Rohit Arun Rao (CC By): 1
+- Nanda Ririz (CC By): 1
+- Kirk Lohry (CC BY-SA): 1
+- Alberto Gongora (CC By): 1
+- Bastien Delmare (CC By): 1
+- Hayley Warren (CC BY-SA): 1
+- Javier Sánchez - javyliu (CC By): 1
+- Denis Sazhin (CC By): 1
+- Dániel Aczél (CC By): 1
+- Jakob Vogel (CC By): 1
+- Nook Fulloption (CC By): 1
+- Creative Mania (CC By): 1
+- andriwidodo (CC By): 1
+- Parallel Digital Studio (CC By): 1
+- Dima Kolchan (public domain): 1
+- Gustavo Cordeiro (public domain): 1
+- Adèle Foucart (CC By): 1
+- Mohamed Mbarki (CC By): 1
+- A.j. Olsen (CC BY-SA): 1
+- Paulo Sá Ferreira (CC BY-SA): 1
+- nukul (CC By): 1
+- Cassie McKown (CC By): 1
+- cathy moser (CC By): 1
+- Rohith M S (CC By): 1
+- TypePlus (CC BY-SA): 1
+- Lyudmil Dachev (public domain): 1
+- uzeir syarief (CC By): 1
+- Matthew Flynn (public domain): 1
+- Andrew Fortnum (CC BY-SA): 1
+- Delwar Hossain (CC By): 1
+- priyanka (CC By): 1
+- Poombatta (CC By): 1
+- Thomas Helbig (CC By): 1
+- Caitlin Cambron (CC By): 1
+- artworkbean (CC By): 1
+- Thomas Weber (CC BY-SA): 1
+- Simphiwe Mangole (CC By): 1
+- Louis Hesse (CC By): 1
+- Nick Bluth (CC By): 1
+- Dmitry Mamaev (CC By): 1
+- Aldric Rodríguez Iborra (CC By): 1
+- Maurizio Fusillo (CC By): 1
+- Andreas Wikström (CC By): 1
+- sachan (CC By): 1
+- Santiago Arias (CC By): 1

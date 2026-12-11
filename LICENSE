@@ -1,0 +1,32 @@
+Sayso — code license: CC0 1.0 Universal (Public Domain Dedication)
+
+To the extent possible under law, the authors of Sayso have waived all
+copyright and related or neighboring rights to the Sayso application code
+(everything in this repository EXCEPT the third-party content listed below).
+You can copy, modify, distribute and use the code, for any purpose,
+commercial or non-commercial, without asking permission and without
+attribution.
+
+Full legal text: https://creativecommons.org/publicdomain/zero/1.0/legalcode
+
+THIRD-PARTY CONTENT — NOT covered by this dedication, each under its own
+license, which you must follow if you redistribute it:
+
+- CommuniKate 20 boards (src/data/sets/communikate20.ts): CC BY-NC-SA 3.0,
+  Kate McCallum / communikate.org. Non-commercial use only, attribution and
+  share-alike required.
+- Vocal Flair 40 boards (src/data/sets/vocalflair40.ts): CC BY 4.0, OpenAAC.
+  Attribution required.
+- Symbol images (assets/symbols/): ARASAAC (CC BY-NC-SA), Mulberry
+  (CC BY-SA), Sclera (CC BY-NC), Twemoji (CC BY) and others — credits and
+  terms per set in assets/symbols/CREDITS.md. Some allow non-commercial use
+  only.
+
+- The Android app includes Google ML Kit (text recognition and image
+  labelling, used on the phone for "Copy places from a screenshot" and
+  "Camera choices") under Google's ML Kit terms, and other open-source
+  libraries under their own licenses (see package.json).
+
+A commercial redistribution of Sayso must replace or remove the
+non-commercial vocabularies and symbols; the code itself carries no
+restrictions at all.

@@ -1,0 +1,187 @@
+# Using Sayso: every feature
+
+This is the full reference. For the short version, see the [README](../README.md).
+
+## On the board
+
+- **Board:** tap a tile to add it to the message strip; folder tiles (square
+  corner, folder mark) open another board. Tiles never move or scroll, and empty
+  slots stay empty. Each word is spoken as it is tapped unless that is turned
+  off in settings.
+- **Message strip:** tap the strip or **Speak** to say the whole message. The
+  two small buttons remove the last word and clear the message; after a clear,
+  the same button brings the message back.
+- **Edit message:** tap Edit beside the message strip, pick the item to change,
+  then choose a board or personal photo tile, type new words, or remove the item. Save
+  applies the change while keeping the rest of the draft. Cancel keeps the
+  original message. The correction is silent until the person chooses to speak.
+- **Quick answers:** Yes, No, Maybe, I don't know and Wait sit in the same row
+  on every screen and speak at once without touching the message, so a
+  question can be answered before the conversation moves on. Hold a quick
+  answer to show its words in large type. In Settings → Quick answers, set a
+  button's short label and the exact words it speaks, then choose Save answer.
+  Use original loads that slot's original wording for review before saving.
+- **Fixed controls:** Home, Back, My phrases, My words, Keyboard, Show,
+  Settings. While the voice talks, Speak becomes Stop.
+- **My phrases:** tap to say a phrase at once without changing the message
+  (for "Wait, I am not finished"). The expand button beside a phrase shows it
+  in large type. The plus button adds the phrase to your unfinished message
+  silently so you can continue with symbols or typing. Hold a phrase to edit or delete it. Messages
+  spoken this session are listed below; tap to say again, hold to save.
+- **My words:** a personal board of names, places, foods, shows and pets, with
+  photos from the gallery. Hold the star to add, change, move or delete words.
+  Personal words keep their page, row and column when the phone rotates or a
+  neighbor is deleted. The editor previews which tiles a move will swap.
+- **Spelling boards:** select letters to build a word, use Space to start another,
+  and backspace to correct the last character. For example, tapping c, a, t
+  produces “cat”. The separate phone keyboard can also supply an unfamiliar name.
+- **Listening (optional, off by default):** a supporter can turn on
+  Listening in settings. An ear button appears; while it is on, the phone
+  turns the conversation partner's speech into text and the app points to
+  matching answers in a row above the board: choices the partner offered in
+  their own words ("tea or coffee?" becomes two tappable tiles), personal
+  words that were mentioned, and existing tiles or folders. It never invents
+  sentences and never speaks by itself. Recognition runs on the phone
+  (on-device when supported) and nothing is sent to the Sayso server. A
+  practice box in settings tries any typed sentence without the microphone.
+  An optional **Smarter ranking** switch (needs the cloud voice server) sends
+  the heard sentence and the person's tile names to their own server, where a
+  decider model picks the most likely of those existing tiles. The server
+  discards anything that is not a pre-existing tile id, so the model can
+  rank but never write; suggestions from the phone appear instantly either way.
+- **Word endings:** when the last word in the strip is a plain word, small
+  `-s · -ing · -ed · -er` keys appear beside it (as in Weave Chat's core row).
+  One tap turns *want* into *wanted* or *go* into *went* — common irregulars
+  included — without retyping or a popup. Names and phrases are never changed.
+- **Suggest my next word (optional, off by default):** shows up to three of
+  the person's own tiles they usually tap next (after *I*, perhaps *want*).
+  It learns only from sentences they have actually spoken with the app,
+  stores the counts only on this phone, and suggests only tiles and personal
+  words that already exist — a tap is the only way a suggestion is used.
+- **Keyboard:** a typing page using the phone's own keyboard and its word
+  suggestions. Speak the text straight away, or add it to the message silently.
+  **Find a board word** searches tile labels and spoken wording offline. Select
+  a result to see its route from Home and highlight its tile. Tap the highlighted
+  tile when you want to add it. Holding the keyboard icon opens the finder directly.
+- **Show:** the message full screen in large letters, for noisy places or when
+  the voice wasn't heard. Tap to close.
+- **Settings:** tap the gear and choose Open settings, or hold the gear. Vocabulary (CommuniKate 20 or Vocal Flair 40),
+  voice, pace, per-word speech and the optional
+  cloud voice live here, away from everyday use.
+
+In Settings, choose Device and open the voice picker to search voices reported
+by the system, preview your own wording and save a voice. Preview uses the
+device speech engine. Some system voices need internet or a download. Try the
+chosen voice with Wi-Fi and mobile data off before relying on it offline.
+
+The app requests no camera permission, and asks for the microphone only when Listening is switched on. Sayso contacts its voice
+server only when the person enables the cloud voice and selects Drama 3, or
+turns on Smarter ranking for Listening.
+
+My phrases are shown grouped under their categories (Everyday, Needs, and any
+category a saved phrase carries), so a growing phrase bank stays scannable.
+
+## Give a clue or show a silent card
+
+Open **My phrases → Give a clue** or use the same button in **Find a word**.
+Choose **Who**, **Where**, **What it does**, **What it’s like**, **What kind**
+or **When** to browse the current board’s pictures. **Choose from My words**
+also offers personal tiles when available. Each selection builds a separate
+clue. **Show clue** displays the pictures and wording, **Speak clue** reads
+them, and **Add to message** puts them in the draft. Closing the clue returns
+to the unfinished message.
+
+In **Settings → Quick answers**, choose a slot, enter the words for a partner
+and enable **Show silently on tap**. Save the answer. A tap now shows that
+message alone in large print. Tap the card or use Back to return. This option
+travels with the vocabulary backup. Restoring a backup containing silent cards
+requires Sayso 0.6.0 or later.
+
+## My board: a home page arranged your way
+
+For someone whose hands already know where words are in another app, the
+position of a word matters as much as the word. **Settings → My board** lets
+the family arrange one home page with any grid from 1 by 1 to 12 by 12.
+
+- **By hand:** choose **Start with an empty grid**, set the rows and columns,
+  tap a place, and type a word or folder name. Pick one of Sayso's tiles, a
+  folder, or one of your own words, or choose **Words only, no picture** for a
+  word Sayso does not have.
+- **From a screenshot (Android):** take a screenshot of the other app's home
+  page, send it to the phone, choose **Copy places from a screenshot**, and
+  crop the picture to just the buttons. Sayso reads the words on the phone,
+  guesses the rows and columns, and puts its own tile for each word in the same
+  place. Words it has no tile for stay as plain text. Check every tile; if the
+  grid size is wrong, correct the rows and columns and the tiles are placed
+  again. The picture is not kept and nothing is uploaded.
+
+My board becomes the first page. The Home button returns to it; from My board
+the same button (shown as a grid) opens the full vocabulary, labelled **All
+words**. Folders on My board open Sayso's own pages, which keep their own
+layout. Only the positions and wording are copied, never another app's
+pictures. My board travels in the vocabulary backup (Sayso 0.9.0 or later).
+
+## Camera choices (Android)
+
+Off until switched on in Settings. A camera button appears in the row above the
+board. Tap it, take a photo of what is in front of you, and Sayso shows tiles
+and folders you already have for what the photo shows. Hold the button to
+choose an existing photo instead. Recognition happens on the phone, works with
+the internet off, and the photo is not kept. It recognises broad things (food,
+fruit, a cup, a dog), so it often leads to the right folder and not the exact
+word. Android asks for the camera the first time the button is used.
+
+## Stickers that open a page
+
+In **Settings → Stickers**, with the page you want open behind Settings:
+
+- **Write an NFC sticker** (Android phones with NFC): hold a blank NFC sticker
+  to the back of the phone. Afterwards, touching the phone to that sticker
+  opens that page in Sayso.
+- **Show a QR code to print:** any phone's camera can scan it. It opens the
+  same page in the web version.
+
+A sticker can open Home, My words, Phrases or any folder. It only opens a
+page; it never adds a word or speaks.
+
+## In a web browser
+
+Sayso also runs at <https://ibrahimkettaneh.github.io/sayso-web/> in the
+browser of a phone, tablet or computer, including iPhone and iPad. Open it once
+with the internet on; after the pictures have downloaded in the background it
+opens with the internet off. Use the browser's **Add to Home Screen** to keep
+it like an app. Speech uses the voices the device provides.
+
+Personal words, photos, phrases and My board are kept in that browser on that
+device. To move them, use **Settings → Vocabulary backup** on one device and
+restore the file on the other. Listening, Camera choices, reading a screenshot
+and NFC writing are in the Android app only.
+
+## Back up or restore
+
+In **Settings → Vocabulary backup**, choose **Save backup to folder** and select
+a folder in Android’s file picker (in a browser, **Download backup file**). The JSON file contains the saved phrases,
+personal words and photos, My board, tile positions and pronunciations, quick answers,
+vocabulary, voice choice, pace and tap speech preference. Anyone with the file
+can read it. The file excludes drafts, history, provider credentials, server
+address and cloud consent. Limits are 32 MiB per file and 12 MiB per photo.
+
+On the receiving phone, choose **Choose backup to restore**, pick the file,
+review its word, phrase and photo counts, then choose **Replace from backup**.
+Cancel keeps the current vocabulary. Restore switches cloud speech off. The
+system supplies available device voices on each phone. The app checks the whole
+file and stages its photos before replacing the saved vocabulary.
+
+## Paper communication books
+
+Print page 1 of the book matching the person's board, then the numbered folder
+pages they want to use. Tapping a numbered tile in a PDF viewer follows the
+same route. Both books use the bundled symbols, cell locations and default
+quick answers. Personal photos and edited quick replies live on the device.
+
+The generator reads the actual vocabulary sets. With the project dependencies,
+Python 3 and ReportLab installed, regenerate both landscape Letter PDFs with
+
+```sh
+python3 scripts/print-boards.py dist-android/print
+```

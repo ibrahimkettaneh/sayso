@@ -1,0 +1,76 @@
+1
+00:00:00,500 --> 00:00:02,540
+Here is what is new in Sayso.
+
+2
+00:00:02,540 --> 00:00:04,320
+Use any of it, or none of it.
+
+3
+00:00:05,500 --> 00:00:07,360
+First, their layout.
+
+4
+00:00:07,360 --> 00:00:10,180
+Take a screenshot of their usual home page.
+
+5
+00:00:10,180 --> 00:00:15,820
+Sayso reads it on the phone, and puts its own tile for each word in the same row and column.
+
+6
+00:00:15,820 --> 00:00:17,930
+It copies one page, and you check it.
+
+7
+00:00:21,500 --> 00:00:24,170
+Second, it now runs in a web browser.
+
+8
+00:00:24,170 --> 00:00:28,330
+So it can be tried on an iPad or an iPhone, with nothing to install.
+
+9
+00:00:29,300 --> 00:00:32,410
+Third, an optional camera button.
+
+10
+00:00:32,410 --> 00:00:35,900
+Take a photo, and it points to tiles they already have.
+
+11
+00:00:35,900 --> 00:00:40,240
+It knows broad things, like a cup or food, not exact ones.
+
+12
+00:00:41,700 --> 00:00:46,050
+Fourth, a printed code on the fridge can open the Food page.
+
+13
+00:00:46,050 --> 00:00:48,170
+It only opens a page.
+
+14
+00:00:48,170 --> 00:00:49,650
+It never says anything.
+
+15
+00:00:50,900 --> 00:00:55,330
+And for a word with no picture, it can draw one, if you run your own server.
+
+16
+00:00:56,300 --> 00:00:57,710
+It is still free.
+
+17
+00:00:57,710 --> 00:01:00,010
+By default, nothing leaves the phone.
+
+18
+00:01:00,010 --> 00:01:01,640
+And it is still their decision.
+
+19
+00:01:03,300 --> 00:01:06,300
+Sayso. Free forever. Yours for good.
+
