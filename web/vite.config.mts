@@ -53,10 +53,13 @@ function saysoAssets(): Plugin {
         )
         .sort();
       await writeFile(join(out, "precache.json"), JSON.stringify(list));
-      const stamp = createHash("sha256")
-        .update(JSON.stringify(list))
-        .digest("hex")
-        .slice(0, 12);
+      // The cache is named after what it holds, so any changed file gives
+      // installed phones a fresh cache. Symbols are already named by content.
+      const hash = createHash("sha256").update(JSON.stringify(list));
+      for (const file of list)
+        if (!file.startsWith("./symbols/"))
+          hash.update(await readFile(join(out, file)));
+      const stamp = hash.digest("hex").slice(0, 12);
       const worker = join(out, "sw.js");
       await writeFile(
         worker,
