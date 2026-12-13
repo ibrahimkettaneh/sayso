@@ -12,10 +12,10 @@ Full legal text: https://creativecommons.org/publicdomain/zero/1.0/legalcode
 THIRD-PARTY CONTENT — NOT covered by this dedication, each under its own
 license, which you must follow if you redistribute it:
 
-- CommuniKate 20 boards (src/data/sets/communikate20.ts): CC BY-NC-SA 3.0,
+- CommuniKate 20 boards (shared/data/sets/communikate20.ts): CC BY-NC-SA 3.0,
   Kate McCallum / communikate.org. Non-commercial use only, attribution and
   share-alike required.
-- Vocal Flair 40 boards (src/data/sets/vocalflair40.ts): CC BY 4.0, OpenAAC.
+- Vocal Flair 40 boards (shared/data/sets/vocalflair40.ts): CC BY 4.0, OpenAAC.
   Attribution required.
 - Symbol images (assets/symbols/): ARASAAC (CC BY-NC-SA), Mulberry
   (CC BY-SA), Sclera (CC BY-NC), Twemoji (CC BY) and others — credits and

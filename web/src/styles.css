@@ -1,0 +1,224 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* The page never scrolls or bounces: the board is the whole screen, like an app. */
+html,
+body,
+#root {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+html {
+  background: #f7f8f2;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  color: #0f172a;
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  /* A double tap must be two taps, never a zoom; pinch zoom still works. */
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* The app fills what is really visible, so the iPhone keyboard never covers the buttons. */
+.app {
+  height: 100vh;
+  height: var(--visible-height, 100dvh);
+  padding: env(safe-area-inset-top) env(safe-area-inset-right)
+    env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+/* Holding a tile must not select its word, magnify it or offer to save its picture. */
+button,
+[role="button"] {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+}
+button:disabled {
+  cursor: default;
+}
+img {
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+  pointer-events: none;
+}
+/* Under 16px, iPhone Safari zooms the page when a field is focused. */
+input,
+textarea,
+select {
+  font-size: max(16px, 1rem);
+}
+.scroll-y {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+.scroll-x {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+.scroll-x::-webkit-scrollbar {
+  display: none;
+}
+
+/*
+ * A label that shrinks to fit its tile instead of splitting a word.
+ * --fit-chars is the longest word, --fit-lines the number of lines it may take.
+ * Browsers without container units (before iOS 16) keep the plain size.
+ */
+.fit-box {
+  container-type: size;
+}
+.fit-row {
+  container-type: inline-size;
+}
+.fit {
+  font-size: var(--fit-max, 1rem);
+  line-height: 1.12;
+  overflow-wrap: normal;
+  word-break: keep-all;
+  hyphens: none;
+}
+@supports (width: 1cqi) {
+  .fit {
+    font-size: min(
+      var(--fit-max, 1rem),
+      calc(var(--fit-width, 90cqi) / (var(--fit-chars, 6) * 0.68)),
+      calc(var(--fit-height, 90cqb) / (var(--fit-lines, 1) * 1.15))
+    );
+  }
+  .fit-row .fit {
+    font-size: min(
+      var(--fit-max, 1rem),
+      calc(90cqi / (var(--fit-chars, 6) * 0.62))
+    );
+  }
+}
+
+/* On a phone held sideways the picture sits beside the label, which then has the tile's full height. */
+@media (max-height: 519px) {
+  .fit-box .fit {
+    --fit-height: 84cqb !important;
+    --fit-width: 60cqi;
+  }
+}
+
+/* The page name gives way first: when the buttons leave it no room, it disappears rather than show half a letter. */
+.bar-title {
+  container-type: inline-size;
+  flex: 1 1 0;
+  min-width: 0;
+}
+@container (max-width: 2.75rem) {
+  .bar-title > span {
+    visibility: hidden;
+  }
+}
+
+/* The control bar keeps every button on one line: on a narrow phone they give up width, not their place. */
+.bar > button {
+  flex: 0 1 3rem;
+  min-width: 2rem;
+}
+
+/* Dialogs: full screen, a sheet from the bottom, or a card in the middle. */
+dialog.modal {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right)
+    env(safe-area-inset-bottom) env(safe-area-inset-left);
+  color: inherit;
+  background: #f7f8f2;
+  z-index: 50;
+}
+dialog.modal:not([open]) {
+  display: none;
+}
+dialog.modal.sheet,
+dialog.modal.center {
+  display: flex;
+  background: rgb(0 0 0 / 0.35);
+  justify-content: center;
+}
+dialog.modal.sheet {
+  align-items: flex-end;
+  padding-bottom: 0;
+}
+dialog.modal.center {
+  align-items: center;
+  padding-left: max(1.25rem, env(safe-area-inset-left));
+  padding-right: max(1.25rem, env(safe-area-inset-right));
+}
+dialog.modal::backdrop {
+  background: transparent;
+}
+
+/* An on/off switch drawn on a real checkbox, so it keeps its keyboard and screen-reader behaviour. */
+input.switch {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: none;
+  width: 52px;
+  height: 32px;
+  border-radius: 9999px;
+  background: #d9dfd2;
+  position: relative;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+input.switch::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 26px;
+  height: 26px;
+  border-radius: 9999px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.3);
+  transition: transform 0.15s;
+}
+input.switch:checked {
+  background: #709367;
+}
+input.switch:checked::after {
+  transform: translateX(20px);
+}
+input.switch:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+input.switch:focus-visible {
+  outline: 2px solid #059669;
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

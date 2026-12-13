@@ -5,8 +5,18 @@ import {
 } from "node:http";
 import { timingSafeEqual } from "node:crypto";
 import { pathToFileURL } from "node:url";
+import {
+  AUDIO_UPLOAD_TYPES,
+  health,
+  invalidMessage,
+  routeNames,
+  routes,
+  transcribe,
+  type Health,
+  type RouteName,
+  type RouteOutput,
+} from "../shared/contract";
 import { ApiError, createProviders, type ProviderConfig } from "./providers";
-import type { PictureRequest, RankRequest, SuggestRequest } from "../src/lib/types";
 
 export type ServerConfig = ProviderConfig & {
   token: string;
@@ -14,6 +24,9 @@ export type ServerConfig = ProviderConfig & {
   host?: string;
   port?: number;
 };
+/** Browsers allowed by default: the hosted web app and the local dev servers. */
+const DEFAULT_ORIGINS =
+  "https://ibrahimkettaneh.github.io,http://localhost:5173,http://localhost:8081";
 export function configFromEnv(
   env: NodeJS.ProcessEnv = process.env,
 ): ServerConfig {
@@ -22,9 +35,7 @@ export function configFromEnv(
     sonioxKey: env.SONIOX_API_KEY?.trim(),
     routerKey: env.OPENROUTER_API_KEY?.trim(),
     speechVoice: env.AAC_SPEECH_VOICE?.trim(),
-    origins: (
-      env.AAC_ALLOWED_ORIGINS || "http://localhost:8081,http://localhost:19006"
-    )
+    origins: (env.AAC_ALLOWED_ORIGINS || DEFAULT_ORIGINS)
       .split(",")
       .map((value: string) => value.trim())
       .filter(Boolean),
@@ -33,85 +44,13 @@ export function configFromEnv(
   };
 }
 
-function isObject(value: unknown): value is Record<string, unknown> {
-  return !!value && typeof value === "object" && !Array.isArray(value);
-}
-function string(value: unknown, maximum: number): value is string {
-  return typeof value === "string" && value.length <= maximum;
-}
-export function validateSuggestion(value: unknown): SuggestRequest {
-  if (
-    !isObject(value) ||
-    !string(value.text, 2000) ||
-    !string(value.context, 8000) ||
-    !["compose", "assistant"].includes(value.mode as string) ||
-    !Array.isArray(value.history) ||
-    value.history.length > 12 ||
-    !value.history.every(
-      (item) =>
-        isObject(item) &&
-        ["user", "assistant"].includes(item.role as string) &&
-        string(item.content, 2000),
-    ) ||
-    (!value.text.trim() && !value.context.trim())
-  )
-    throw new ApiError(
-      400,
-      "Add a message (up to 2,000 characters) or conversation context (up to 8,000 characters).",
-    );
-  const result = value as unknown as SuggestRequest;
-  if (
-    result.history.reduce(
-      (sum, item) => sum + item.content.length,
-      result.text.length + result.context.length,
-    ) > 12000
-  ) {
-    throw new ApiError(
-      400,
-      "This conversation is too long. Clear it and start a new conversation.",
-    );
-  }
-  return {
-    text: result.text,
-    context: result.context,
-    mode: result.mode,
-    history: result.history.map(({ role, content }) => ({ role, content })),
-  };
-}
-
-export function validatePicture(value: unknown): PictureRequest {
-  if (!isObject(value) || !string(value.label, 100) || !value.label.trim())
-    throw new ApiError(400, "Send the tile label (up to 100 characters).");
-  return { label: value.label.trim() };
-}
-
-export function validateRank(value: unknown): RankRequest {
-  if (
-    !isObject(value) ||
-    !string(value.heard, 300) ||
-    !value.heard.trim() ||
-    !Array.isArray(value.candidates) ||
-    !value.candidates.length ||
-    value.candidates.length > 350 ||
-    !value.candidates.every(
-      (item) =>
-        isObject(item) &&
-        string(item.id, 96) &&
-        (item.id as string).trim() &&
-        string(item.label, 120) &&
-        (item.label as string).trim(),
-    )
-  )
-    throw new ApiError(
-      400,
-      "Send the heard sentence (up to 300 characters) and 1 to 350 candidates.",
-    );
-  const input = value as unknown as RankRequest;
-  return {
-    heard: input.heard,
-    candidates: input.candidates.map(({ id, label }) => ({ id, label })),
-  };
-}
+const routeAt = new Map<string, RouteName>(
+  routeNames.map((name) => [routes[name].path, name]),
+);
+const isAudioUpload = (
+  mime: string,
+): mime is (typeof AUDIO_UPLOAD_TYPES)[number] =>
+  (AUDIO_UPLOAD_TYPES as readonly string[]).includes(mime);
 
 async function readBody(
   request: IncomingMessage,
@@ -162,6 +101,30 @@ export function createAACServer(
   providerFetch: typeof fetch = fetch,
 ) {
   const providers = createProviders(config, providerFetch);
+  /** Check the request, run its handler, check the answer: both ends of the contract. */
+  async function run<K extends RouteName>(
+    name: K,
+    value: unknown,
+    signal: AbortSignal,
+  ): Promise<RouteOutput<K>> {
+    const input = routes[name].input.safeParse(value);
+    if (!input.success)
+      throw new ApiError(400, invalidMessage(name, input.error));
+    // The name ties the checked input to its own handler and output schema.
+    const handler = providers[name] as (
+      input: unknown,
+      signal: AbortSignal,
+    ) => Promise<unknown>;
+    const output = routes[name].output.safeParse(
+      await handler(input.data, signal),
+    );
+    if (!output.success)
+      throw new ApiError(
+        502,
+        "The provider returned a reply that could not be used.",
+      );
+    return output.data as RouteOutput<K>;
+  }
   let active = 0;
   let windowStarted = Date.now();
   let requests = 0;
@@ -185,15 +148,16 @@ export function createAACServer(
       response.end();
       return;
     }
-    if (request.url === "/health" && request.method === "GET") {
-      return reply(response, 200, {
+    if (request.url === health.path && request.method === "GET") {
+      const body: Health = {
         ok: true,
         providers: {
           stt: !!config.sonioxKey,
           llm: !!config.routerKey,
           tts: !!config.routerKey,
         },
-      });
+      };
+      return reply(response, 200, body);
     }
     const supplied = request.headers.authorization || "";
     const expected = `Bearer ${config.token}`;
@@ -210,12 +174,9 @@ export function createAACServer(
         error: "The app access token is missing or incorrect. Check Settings.",
       });
     }
-    if (
-      request.method !== "POST" ||
-      !["/suggest", "/rank", "/picture", "/speech", "/transcribe"].includes(
-        request.url || "",
-      )
-    )
+    const name = routeAt.get(request.url ?? "");
+    const upload = request.url === transcribe.path;
+    if (request.method !== "POST" || (!name && !upload))
       return reply(response, 404, { error: "Endpoint not found." });
     if (Date.now() - windowStarted > 60000) {
       requests = 0;
@@ -227,35 +188,24 @@ export function createAACServer(
       });
     active++;
     const controller = new AbortController();
-    const timer = setTimeout(
-      () => controller.abort(),
-      request.url === "/transcribe" ? 70000 : 40000,
-    );
+    const timer = setTimeout(() => controller.abort(), upload ? 70000 : 40000);
     const disconnected = () => {
       if (!response.writableEnded) controller.abort();
     };
     request.on("aborted", disconnected);
     response.on("close", disconnected);
     try {
-      const mime = (request.headers["content-type"] || "")
-        .split(";")[0]
+      const mime = (request.headers["content-type"] ?? "")
+        .split(";", 1)
+        .join("")
         .trim()
         .toLowerCase();
-      if (request.url === "/transcribe") {
-        if (
-          ![
-            "audio/mp4",
-            "audio/m4a",
-            "audio/x-m4a",
-            "audio/webm",
-            "audio/wav",
-            "audio/mpeg",
-          ].includes(mime)
-        )
+      if (!name) {
+        if (!isAudioUpload(mime))
           throw new ApiError(415, "Use an M4A, WebM, WAV or MP3 recording.");
         const body = await readBody(
           request,
-          10 * 1024 * 1024,
+          transcribe.maxBytes,
           controller.signal,
         );
         if (!body.length)
@@ -266,61 +216,17 @@ export function createAACServer(
         reply(
           response,
           200,
-          await providers.transcribe(body, mime, controller.signal),
+          transcribe.output.parse(
+            await providers.transcribe(body, mime, controller.signal),
+          ),
         );
       } else {
         if (mime !== "application/json")
           throw new ApiError(415, "Use application/json for this request.");
         const value = jsonBody(
-          await readBody(request, 64 * 1024, controller.signal),
+          await readBody(request, routes[name].maxBytes, controller.signal),
         );
-        if (request.url === "/suggest")
-          reply(
-            response,
-            200,
-            await providers.suggest(
-              validateSuggestion(value),
-              controller.signal,
-            ),
-          );
-        else if (request.url === "/rank")
-          reply(
-            response,
-            200,
-            await providers.rank(validateRank(value), controller.signal),
-          );
-        else if (request.url === "/picture")
-          reply(
-            response,
-            200,
-            await providers.picture(validatePicture(value), controller.signal),
-          );
-        else {
-          if (
-            !isObject(value) ||
-            !string(value.text, 2000) ||
-            !value.text.trim() ||
-            (value.rate !== undefined &&
-              (typeof value.rate !== "number" ||
-                !Number.isFinite(value.rate) ||
-                value.rate < 0.5 ||
-                value.rate > 2))
-          ) {
-            throw new ApiError(
-              400,
-              "Add speech text up to 2,000 characters and a rate between 0.5 and 2.",
-            );
-          }
-          reply(
-            response,
-            200,
-            await providers.speech(
-              value.text.trim(),
-              (value.rate as number | undefined) ?? 1,
-              controller.signal,
-            ),
-          );
-        }
+        reply(response, 200, await run(name, value, controller.signal));
       }
     } catch (error) {
       if (error instanceof ApiError)
@@ -351,17 +257,14 @@ if (
   import.meta.url === pathToFileURL(process.argv[1]).href
 ) {
   const config = configFromEnv();
-  if (
-    !Number.isInteger(config.port) ||
-    config.port! < 1 ||
-    config.port! > 65535
-  )
+  const port = config.port ?? 0;
+  if (!Number.isInteger(port) || port < 1 || port > 65535)
     throw new Error("PORT must be a valid TCP port.");
   if (config.token.length < 24)
     throw new Error(
       "Set AAC_CLIENT_TOKEN to a random token of at least 24 characters in server/.env.",
     );
-  createAACServer(config).listen(config.port, config.host, () =>
-    console.log(`AAC voice server listening on ${config.host}:${config.port}.`),
+  createAACServer(config).listen(port, config.host, () =>
+    console.log(`Sayso server listening on ${config.host}:${port}.`),
   );
 }

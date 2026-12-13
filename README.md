@@ -2,10 +2,10 @@
 
 **A free backup board for someone who communicates with picture tiles.**
 
-Sayso is an Android app. It also opens in the web browser of any phone or
-tablet, including iPhone and iPad:
-**[open Sayso in your browser](https://ibrahimkettaneh.github.io/sayso-web/)**.
-The browser version is new.
+Sayso opens in the web browser of an iPhone, an iPad or any other phone,
+tablet or computer, with nothing to install:
+**[open Sayso](https://ibrahimkettaneh.github.io/sayso-web/)**.
+There is also an Android app.
 
 [![Watch the video](docs/img/video-poster.png)](videos/sayso-backup-for-aac-families.mp4)
 
@@ -67,14 +67,18 @@ to say it out loud. The layout is Sayso's own, not Proloquo2Go's.
 **A home page in the places they already know** (new). For someone who finds
 words by where they are, a different layout is the biggest cost of a second
 app. In Settings, **My board** lets you arrange one home page yourself, with
-any grid up to 12 by 12. On Android you can start from a screenshot of their
-usual home page: Sayso reads the words on the phone and puts its own tile for
-each word in the same row and column, for you to check and correct. It copies
+any grid up to 12 by 12. You can also start from a screenshot of their usual
+home page: Sayso reads the words and puts its own tile for each word in the
+same row and column, for you to check and correct. The Android app reads the
+screenshot on the phone. In a browser, reading it needs
+[your own Sayso server](#three-promises). It copies
 the positions and wording only, never another app's pictures, and only this one
 page; the folders behind it keep Sayso's own layout.
 
 **It works with the internet off.** The board, the symbols and the speech all
-run on the phone. There is no account and nothing to sign in to. The clip in
+run on the phone. There is no account and nothing to sign in to. In a browser,
+open it once with the internet on; the pictures then download in the
+background, and after that it opens without a connection. The Android clip in
 the video was recorded in airplane mode. Speech uses a voice already installed
 on the phone, so check once that it speaks with Wi-Fi off before you rely on
 it.
@@ -83,8 +87,7 @@ it.
 Wait sit in the same place on every screen. They speak at once and leave the
 message being built untouched. You can change their wording.
 
-**Choices from a spoken question** (optional, off until you switch it on, and
-new). With Listening on, when someone asks "Do you want tea or coffee?", the
+**Choices from a spoken question** (optional, and off until you switch it on). With Listening on, when someone asks "Do you want tea or coffee?", the
 two choices appear as tiles above the board. They tap one. It offers the
 asker's own words, or tiles, folders and saved phrases the person already has.
 Read [the third promise](#three-promises) before you turn it on.
@@ -94,16 +97,17 @@ may offer *want*; after *want*, the thing they usually ask for. It remembers
 which of their words go together from sentences they have actually spoken. It
 keeps those counts on that phone only, and offers only their own tiles.
 
-**Tiles for what is in front of them** (optional, Android, new). A camera
-button takes a photo and points to tiles and folders they already have for
-what it shows. It runs on the phone, with the internet off, and the photo is
-not kept. It recognises broad things, such as food, a cup or a dog, so it often
+**Tiles for what is in front of them** (optional). A camera button takes a
+photo and points to tiles and folders they already have for what it shows. In
+the Android app it runs on the phone, with the internet off. In a browser it
+needs [your own Sayso server](#three-promises). Either way the photo is not
+kept. It recognises broad things, such as food, a cup or a dog, so it often
 leads to the right folder and not the exact word.
 
-**Stickers that open the right page** (new). Write a cheap NFC sticker from
-Settings, put it on the fridge, and touching the phone to it opens Food. A
-printed QR code does the same on any phone. A sticker only opens a page. It
-never says anything.
+**Stickers that open the right page.** Print a QR code from Settings, put it on
+the fridge, and pointing a phone's camera at it opens Food. The Android app can
+also write a cheap NFC sticker that opens the page at a touch. A sticker only
+opens a page. It never says anything.
 
 **Small things that add up.** Change *go* to *went* in one tap. Fix one word in
 the middle of a message without starting over. Show the message full screen in
@@ -128,17 +132,20 @@ Every feature is described in the [full guide](docs/GUIDE.md).
    the ear button on the board is red. The camera is used only when someone
    taps the camera button, which is not there unless you switch it on.
 
-   Listening is the one thing to think about. If the phone can turn speech
-   into text by itself, it does. If it cannot, the phone's built-in speech
-   service, usually Google's, does it over the internet. If you do not want
-   that, leave Listening off. Everything else works without it.
+   Listening is the one thing to think about. Sayso itself never receives the
+   sound. The phone turns the speech into text: on an iPhone that is Apple's
+   dictation, on Android usually Google's, and either may send the sound to
+   that company over the internet. If you do not want that, leave Listening
+   off. Everything else works without it.
 
-Two extras use the internet, and both stay off unless you set up your own
-server for them: a more natural cloud voice, "smarter ranking", which sends
-the heard sentence and the names of their tiles to that server so a language
-model can pick among those tiles, and "make a picture", which sends one word
-you typed so an image model can draw a tile picture for it. None of them can
-add words to a message. Most families will never see any of them.
+A few extras use the internet, and all of them stay off unless you set up your
+own Sayso server and switch it on: a more natural cloud voice; "smarter
+ranking", which sends the heard sentence and the names of their tiles so a
+language model can pick among those tiles; "make a picture", which sends one
+word you typed so an image model can draw a tile picture for it; and, in a
+browser only, camera choices and reading a screenshot for My board, which send
+that one picture to be described. None of them can add words to a message. Most
+families will never see any of them.
 
 ## What Sayso is not
 
@@ -155,25 +162,33 @@ You should hear this from us first.
   added again by hand, under My words.
 - **Not a medical device.** It has not been clinically evaluated or reviewed by
   a speech-language therapist. Please involve theirs.
-- **Not an iPhone or iPad app.** On Apple devices it runs in the browser,
-  without Listening, the camera or NFC. See [where it runs](#where-it-runs-today).
-- **Not finished.** Listening is new, works in English only, and so far has
+- **Not in the App Store.** On an iPhone or iPad it is a web page that you add
+  to the Home Screen. It cannot write NFC stickers there. See
+  [where it runs](#where-it-runs-today).
+- **Not finished.** The browser version was rebuilt in 0.10 to be the main
+  version. We have tested it in the Safari engine at iPhone size on a
+  computer, and not yet on a real iPhone, so the voice and the microphone
+  there are still to be confirmed. Listening works in English only, and has
   been tested with typed sentences and on an emulator, not yet in a noisy
-  kitchen with a real conversation. My board, camera choices, stickers and the
-  browser version are new in 0.9.0. NFC stickers have been written in code but
-  not yet tried with a real sticker, because that needs a real phone. If you
-  try any of it, tell us what happens.
+  kitchen with a real conversation. NFC stickers have been written in code but
+  not yet tried with a real sticker. If you try any of it, tell us what
+  happens.
 
-## Try it in a browser first
+## Try it on an iPhone, or in any browser
 
-On any phone, tablet or computer, open
-<https://ibrahimkettaneh.github.io/sayso-web/>. Nothing is installed and there
-is no sign-up. Tap **I**, **want**, **Food**, **Fruit**, then **apple**. Open
-it once with the internet on; after that it also opens with the internet off.
-On an iPhone or iPad, use Share, then **Add to Home Screen**, to keep it like
-an app.
+1. In Safari, open <https://ibrahimkettaneh.github.io/sayso-web/>. Nothing is
+   installed and there is no sign-up.
+2. Tap **hello**, then **Food**, and choose something. Tap **Speak**. If you
+   hear nothing, check the volume and the silent switch.
+3. Tap the Share button, then **Add to Home Screen**. Sayso then opens full
+   screen like an app. This step also protects their words: Safari can clear
+   what a website has saved when the site has not been opened for a while, and
+   it does not do that to a site on the Home Screen.
 
-## Try it on a spare Android phone
+Their own words, photos and My board are kept in that browser on that phone.
+**Settings → Vocabulary backup** saves them to a file. Keep one.
+
+## Or on a spare Android phone
 
 You need an Android phone or tablet running Android 7 or later (64-bit, which
 covers most phones sold since about 2017).
@@ -203,12 +218,12 @@ SHA-256 of the file: `3026cb240afc1b5a02f9b8608d42f44ca5f32ba3b27acd71103dc47da2
 | | Proloquo2Go | Sayso |
 |---|---|---|
 | Price | $249.99 | Free |
-| Runs on | iPhone and iPad, with a Watch companion; Mac app sold separately | Android phones and tablets; any web browser (new) |
+| Runs on | iPhone and iPad, with a Watch companion; Mac app sold separately | Any web browser, including iPhone and iPad; Android app |
 | Vocabulary | Crescendo, deep and well proven | Two open vocabularies, the larger about 2,200 words |
 | Grammar | Tenses and possessives from a hold on any word | Word endings only |
 | Voices | Many, including real children's voices | The voices on your phone |
 | Track record | Years of daily use and clinical experience | New |
-| Offers the choices from a spoken question | Not that we know of | Yes (optional, new) |
+| Offers the choices from a spoken question | Not that we know of | Yes (optional) |
 | Suggests the next word as a symbol | Word prediction on the keyboard | Yes, from their own tiles (optional) |
 | Can you read and change the code | No | Yes, the code is public domain |
 
@@ -225,9 +240,10 @@ answers and a handful of personal tiles for urgent things. Let them decide wheth
 useful, and ask their speech-language therapist.
 
 **Will it sound like their Proloquo2Go voice?**
-No. Sayso uses the voices installed on the Android phone, so it will sound
-different. You can choose among the phone's voices and change the pace in
-Settings.
+No. Sayso uses the voices already on the phone, so it will sound different.
+On an iPhone those are Apple's voices; more can be added in the iPhone's
+Settings, under Accessibility, Spoken Content, Voices. You can choose among the
+phone's voices and change the pace in Sayso's Settings.
 
 **What is the catch?**
 There is no money or data catch. Nothing is sold, shown or collected. The real
@@ -267,9 +283,9 @@ vocabulary has been clinically fitted to any individual.
 
 | Device | Status |
 |---|---|
-| Android phone or tablet | Ready. Install the file in [`apk/`](apk/). |
-| Web browser, including iPhone and iPad | Ready at <https://ibrahimkettaneh.github.io/sayso-web/>. New. The board, speech, your own words, My board and backups work. Listening, the camera and NFC do not. |
-| iPhone and iPad as an installed app | Not built yet. An installable app needs a Mac and an Apple developer account. |
+| iPhone, iPad and any other web browser | The main version, at <https://ibrahimkettaneh.github.io/sayso-web/>. The board, speech, your own words and photos, My board, phrases, stickers as QR codes, backups and Listening are in the page itself. Camera choices, reading a screenshot, the cloud voice and "make a picture" need your own Sayso server. Not yet tried on a real iPhone. |
+| Android phone or tablet | Ready as an app. Install the file in [`apk/`](apk/). Camera choices and reading a screenshot run on the phone, and it can write NFC stickers. |
+| App Store | Not there. An installable iPhone app needs a Mac and an Apple developer account. |
 
 ## Who made it, and the licence
 
@@ -285,4 +301,4 @@ non-commercial use only. Details are in [LICENSE](LICENSE).
 
 - [Every feature, step by step](docs/GUIDE.md)
 - [Building and changing Sayso](docs/DEVELOPMENT.md)
-- [The optional voice server](server/README.md)
+- [The optional Sayso server](server/README.md)

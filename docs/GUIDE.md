@@ -107,13 +107,17 @@ the family arrange one home page with any grid from 1 by 1 to 12 by 12.
   tap a place, and type a word or folder name. Pick one of Sayso's tiles, a
   folder, or one of your own words, or choose **Words only, no picture** for a
   word Sayso does not have.
-- **From a screenshot (Android):** take a screenshot of the other app's home
-  page, send it to the phone, choose **Copy places from a screenshot**, and
-  crop the picture to just the buttons. Sayso reads the words on the phone,
-  guesses the rows and columns, and puts its own tile for each word in the same
-  place. Words it has no tile for stay as plain text. Check every tile; if the
-  grid size is wrong, correct the rows and columns and the tiles are placed
-  again. The picture is not kept and nothing is uploaded.
+- **From a screenshot:** take a screenshot of the other app's home page and
+  choose **Copy places from a screenshot**. Sayso reads the words, works out
+  the rows and columns, and puts its own tile for each word in the same place.
+  Words it has no tile for stay as plain text. Check every tile against the
+  original and correct any that are wrong.
+  - *In the Android app* the picture is read on the phone and nothing is
+    uploaded. Crop it to just the buttons; if the grid size is wrong, correct
+    the rows and columns and the tiles are placed again.
+  - *In a browser* (iPhone included) the button appears once Cloud voice is on,
+    because the screenshot is sent to your own Sayso server to be read. It is
+    not kept.
 
 My board becomes the first page. The Home button returns to it; from My board
 the same button (shown as a grid) opens the full vocabulary, labelled **All
@@ -121,41 +125,61 @@ words**. Folders on My board open Sayso's own pages, which keep their own
 layout. Only the positions and wording are copied, never another app's
 pictures. My board travels in the vocabulary backup (Sayso 0.9.0 or later).
 
-## Camera choices (Android)
+## Camera choices
 
 Off until switched on in Settings. A camera button appears in the row above the
 board. Tap it, take a photo of what is in front of you, and Sayso shows tiles
 and folders you already have for what the photo shows. Hold the button to
-choose an existing photo instead. Recognition happens on the phone, works with
-the internet off, and the photo is not kept. It recognises broad things (food,
-fruit, a cup, a dog), so it often leads to the right folder and not the exact
-word. Android asks for the camera the first time the button is used.
+choose an existing photo instead. It recognises broad things (food, fruit, a
+cup, a dog), so it often leads to the right folder and not the exact word. The
+photo is not kept.
+
+In the Android app, recognition happens on the phone and works with the
+internet off; Android asks for the camera the first time. In a browser the
+button appears only while Cloud voice is on: the photo is made small and sent
+to your own Sayso server, which names what it shows.
 
 ## Stickers that open a page
 
 In **Settings → Stickers**, with the page you want open behind Settings:
 
-- **Write an NFC sticker** (Android phones with NFC): hold a blank NFC sticker
-  to the back of the phone. Afterwards, touching the phone to that sticker
-  opens that page in Sayso.
-- **Show a QR code to print:** any phone's camera can scan it. It opens the
-  same page in the web version.
+- **Show a QR code to print:** any phone's camera can scan it. It opens that
+  page in the browser. The link under the code can also be written to an NFC
+  sticker with any NFC writing app.
+- **Write an NFC sticker** (Android app, on phones with NFC): hold a blank NFC
+  sticker to the back of the phone. Afterwards, touching the phone to that
+  sticker opens that page in the Sayso app.
 
 A sticker can open Home, My words, Phrases or any folder. It only opens a
 page; it never adds a word or speaks.
 
-## In a web browser
+## On an iPhone, or in any web browser
 
-Sayso also runs at <https://ibrahimkettaneh.github.io/sayso-web/> in the
-browser of a phone, tablet or computer, including iPhone and iPad. Open it once
-with the internet on; after the pictures have downloaded in the background it
-opens with the internet off. Use the browser's **Add to Home Screen** to keep
-it like an app. Speech uses the voices the device provides.
+The main version of Sayso is a web page:
+<https://ibrahimkettaneh.github.io/sayso-web/>. On an iPhone or iPad open it in
+Safari, tap Share, then **Add to Home Screen**. It then opens full screen from
+its own icon. Open it once with the internet on; after the pictures have
+downloaded in the background it also opens with the internet off.
 
-Personal words, photos, phrases and My board are kept in that browser on that
-device. To move them, use **Settings → Vocabulary backup** on one device and
-restore the file on the other. Listening, Camera choices, reading a screenshot
-and NFC writing are in the Android app only.
+- **Voice.** Speech uses the voices on the device. On an iPhone, more voices
+  can be added in the iPhone's Settings under Accessibility, Spoken Content,
+  Voices, and then chosen in Sayso's Settings. If nothing is heard, check the
+  volume and the silent switch.
+- **Their words stay on that phone.** Personal words, photos, phrases and My
+  board are kept in that browser on that device. Safari can clear what a
+  website has saved when it has not been opened for a while; a site on the
+  Home Screen is not cleared that way. Either way, keep a file from
+  **Settings → Vocabulary backup**. The same file moves everything to another
+  phone.
+- **Listening** uses the browser's own speech recognition. On an iPhone that is
+  Apple's dictation, so Dictation must be on, and Safari asks for the
+  microphone the first time. Sayso never receives the sound.
+- **Camera choices, reading a screenshot, the cloud voice and Make a picture**
+  need your own Sayso server. Enter its address and token under **Settings →
+  Cloud voice** once; they are remembered. Cloud voice itself starts off each
+  time Sayso is opened.
+- **NFC stickers** cannot be written from a web page. Print the QR code
+  instead.
 
 ## Back up or restore
 

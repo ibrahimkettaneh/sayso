@@ -1,19 +1,19 @@
 {
-  "name": "aac",
-  "version": "0.9.0",
+  "name": "sayso",
+  "version": "0.10.0",
   "private": true,
   "main": "index.ts",
   "scripts": {
-    "start": "expo start",
-    "android": "expo run:android",
-    "web": "expo start --web",
+    "dev": "vite -c web/vite.config.mts",
+    "build": "vite build -c web/vite.config.mts",
+    "preview": "vite preview -c web/vite.config.mts",
     "server": "node --env-file-if-exists=server/.env --import tsx server/index.ts",
-    "typecheck": "tsc --noEmit",
-    "test": "tsx --test src/lib/*.test.ts server/*.test.ts",
-    "export:web": "expo export --platform web"
+    "typecheck": "tsc -p web && tsc -p server && tsc --noEmit",
+    "test": "tsx --test shared/*.test.ts server/*.test.ts",
+    "android": "expo run:android",
+    "android:start": "expo start"
   },
   "dependencies": {
-    "@expo/metro-runtime": "~58.0.17",
     "@react-native-async-storage/async-storage": "2.2.0",
     "@rn-primitives/slot": "^1.5.2",
     "babel-preset-expo": "~58.0.0",
@@ -27,6 +27,7 @@
     "expo-speech": "~58.0.4",
     "expo-speech-recognition": "^58.2.0",
     "expo-status-bar": "~58.0.5",
+    "lucide-react": "^1.91.0",
     "lucide-react-native": "^1.68.0",
     "nativewind": "^4.2.7",
     "qrcode-generator": "^2.0.4",
@@ -36,16 +37,19 @@
     "react-native-reanimated": "4.7.1",
     "react-native-safe-area-context": "~5.11.1",
     "react-native-svg": "15.16.0",
-    "react-native-web": "^0.21.4",
     "react-native-worklets": "0.13.0",
     "tailwind-merge": "^3.3.1",
     "tailwindcss": "^3.4.17",
-    "tailwindcss-animate": "^1.0.7"
+    "tailwindcss-animate": "^1.0.7",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
     "@types/react": "~19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
     "tsx": "^4.20.0",
-    "typescript": "~6.0.3"
+    "typescript": "~6.0.3",
+    "vite": "^8.4.2"
   }
 }

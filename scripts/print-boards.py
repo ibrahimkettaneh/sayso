@@ -190,7 +190,7 @@ def main():
     parser.add_argument("output", type=Path, help="Destination directory")
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
-    js = """const {sets} = require('./src/data'); const {QUICK_SLOTS} = require('./src/lib/quick-replies');
+    js = """const {sets} = require('./shared/data'); const {QUICK_SLOTS} = require('./shared/quick-replies');
             process.stdout.write(JSON.stringify({sets, replies: QUICK_SLOTS}));"""
     data = json.loads(subprocess.check_output(["node", "--import", "tsx", "-e", js], cwd=ROOT))
     for key, vocabulary in data["sets"].items():

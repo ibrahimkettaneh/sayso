@@ -1,7 +1,5 @@
+// Entry of the Android app (Expo). The primary app is the web app in web/.
 import { registerRootComponent } from "expo";
-import { Platform } from "react-native";
-import App from "./App";
-import { installPwa } from "./src/lib/pwa";
+import App from "./native/App";
 
-if (Platform.OS === "web") installPwa();
 registerRootComponent(App);

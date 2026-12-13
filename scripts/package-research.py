@@ -21,12 +21,12 @@ ARCHIVE = RESEARCH / "aac-research-library.zip"
 HEADERS = ("local_path", "format", "bytes", "sha256", "embedded_title_if_available")
 # These project files are referenced from the research briefs and their manuals.
 PROJECT_REFERENCES = (
-    "README.md", "App.tsx", "assets/symbols/CREDITS.md", "server/README.md",
+    "README.md", "native/App.tsx", "web/src/app.tsx", "assets/symbols/CREDITS.md", "server/README.md",
     "scripts/import-obz.mjs", "scripts/print-boards.py", "scripts/refresh-literature-search.py",
     "scripts/download-discovery-fulltexts.py", "scripts/build-research-catalog.py", "scripts/build-article-readers.py",
-    "src/components/device-voice-picker.tsx", "src/components/my-words.tsx",
-    "src/data/sets/communikate20.ts", "src/data/sets/vocalflair40.ts",
-    "src/lib/model.ts", "src/lib/use-aac.ts",
+    "native/components/device-voice-picker.tsx", "native/components/my-words.tsx",
+    "shared/data/sets/communikate20.ts", "shared/data/sets/vocalflair40.ts",
+    "shared/model.ts", "native/lib/use-aac.ts",
 )
 
 
