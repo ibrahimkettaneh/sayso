@@ -22,13 +22,17 @@ self.addEventListener("activate", (event) => {
 });
 
 // Every picture and script, fetched in the background a few at a time.
+// Eight at once is deliberate: the host limits how fast one visitor may ask,
+// and answers 429 to bursts. A file that fails is fetched the next time the
+// page opens.
+const BATCH = 8;
 async function fill() {
   try {
     const cache = await caches.open(CACHE);
     const files = await (await fetch("./precache.json", { cache: "no-store" })).json();
-    for (let i = 0; i < files.length; i += 24)
+    for (let i = 0; i < files.length; i += BATCH)
       await Promise.all(
-        files.slice(i, i + 24).map(async (file) => {
+        files.slice(i, i + BATCH).map(async (file) => {
           if (await cache.match(file)) return;
           const response = await fetch(file);
           if (response.ok) await cache.put(file, response);
