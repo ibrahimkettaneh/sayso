@@ -45,8 +45,10 @@ function readCell(value: unknown): LayoutCell | null {
     !isText(label, 100) ||
     !label.trim() ||
     (say !== undefined && !isText(say, 2000)) ||
-    (imageId !== undefined && !(isText(imageId, 64) && /^\w+$/.test(imageId))) ||
-    (color !== undefined && !(isText(color, 40) && /^[\w#(), .%]+$/.test(color))) ||
+    (imageId !== undefined &&
+      !(isText(imageId, 64) && /^\w+$/.test(imageId))) ||
+    (color !== undefined &&
+      !(isText(color, 40) && /^[\w#(), .%]+$/.test(color))) ||
     (board !== undefined && !isText(board, 100)) ||
     (wordId !== undefined && !isText(wordId, 100))
   )
@@ -86,7 +88,11 @@ export function emptyBoard(rows: number, columns: number): MyBoard {
 }
 
 /** Tiles keep their row and column; ones that no longer fit are dropped. */
-export function resizeBoard(board: MyBoard, rows: number, columns: number): MyBoard {
+export function resizeBoard(
+  board: MyBoard,
+  rows: number,
+  columns: number,
+): MyBoard {
   const next = emptyBoard(rows, columns);
   for (let r = 0; r < Math.min(rows, board.rows); r++)
     for (let c = 0; c < Math.min(columns, board.columns); c++)
@@ -117,7 +123,8 @@ export function toBoard(
         : undefined;
       if (photo) photos[id] = photo;
       // A folder from another vocabulary stays as a plain word.
-      const link = cell.board && set.boards[cell.board] ? cell.board : undefined;
+      const link =
+        cell.board && set.boards[cell.board] ? cell.board : undefined;
       buttons.push({
         id,
         label: cell.label,
@@ -196,7 +203,13 @@ export function searchChoices(choices: TileChoice[], query: string, limit = 8) {
   if (!term) return [];
   const rank = (choice: TileChoice) => {
     const label = key(choice.label);
-    return label === term ? 0 : label.startsWith(term) ? 1 : label.includes(term) ? 2 : 3;
+    return label === term
+      ? 0
+      : label.startsWith(term)
+        ? 1
+        : label.includes(term)
+          ? 2
+          : 3;
   };
   return choices
     .map((choice) => ({ choice, score: rank(choice) }))
@@ -208,18 +221,37 @@ export function searchChoices(choices: TileChoice[], query: string, limit = 8) {
 
 const strip = ({ kind: _kind, ...cell }: TileChoice): LayoutCell => cell;
 
-/** The existing tile with this exact name, or the bare text when there is none. */
+/**
+ * The existing tile with this exact name, or the bare text when there is none.
+ * When a word and a folder share the name, the caption's own capital decides:
+ * boards write words in lower case ("help") and folders with a capital ("Help").
+ */
 export function cellForLabel(choices: TileChoice[], label: string): LayoutCell {
   // "Questions?" finds Questions; "Actions" finds Action, and the reverse.
-  const term = key(label).replace(/[^\p{L}\p{N}' ]+/gu, "").trim();
+  const term = key(label)
+    .replace(/[^\p{L}\p{N}' ]+/gu, "")
+    .trim();
+  const wordFirst = /^\p{Ll}/u.test(label.trim());
+  const pool = wordFirst
+    ? [
+        ...choices.filter((choice) => choice.kind !== "folder"),
+        ...choices.filter((choice) => choice.kind === "folder"),
+      ]
+    : choices;
   const match = [term, term.replace(/s$/, ""), `${term}s`]
-    .map((wanted) => choices.find((choice) => key(choice.label) === wanted))
+    .map((wanted) => pool.find((choice) => key(choice.label) === wanted))
     .find(Boolean);
   return match ? strip(match) : { label: label.trim().slice(0, 100) };
 }
 export const cellFromChoice = strip;
 
-export type TextLine = { text: string; x: number; y: number; width: number; height: number };
+export type TextLine = {
+  text: string;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+};
 
 /** Merge the lines of one two-line label ("ice" over "cream"). */
 function mergeStacked(lines: TextLine[]): TextLine[] {
@@ -229,7 +261,8 @@ function mergeStacked(lines: TextLine[]): TextLine[] {
     const above = merged.find((other) => {
       const gap = line.y - (other.y + other.height);
       const overlap =
-        Math.min(line.x + line.width, other.x + other.width) - Math.max(line.x, other.x);
+        Math.min(line.x + line.width, other.x + other.width) -
+        Math.max(line.x, other.x);
       return (
         gap > -line.height * 0.5 &&
         gap < line.height * 0.6 &&
@@ -266,7 +299,9 @@ function countSteps(centres: number[], size: number): number {
     }
     return Math.hypot(x, y) / centres.length;
   };
-  const scores = Array.from({ length: MAX_BOARD_SIDE }, (_, i) => agreement(i + 1));
+  const scores = Array.from({ length: MAX_BOARD_SIDE }, (_, i) =>
+    agreement(i + 1),
+  );
   const best = Math.max(...scores);
   return scores.findIndex((score) => score >= best * 0.85) + 1;
 }
@@ -284,18 +319,35 @@ export function gridFromText(
   size?: { rows: number; columns: number },
 ): { rows: number; columns: number; labels: string[] } {
   const labels = mergeStacked(
-    lines.filter((line) => /[\p{L}\p{N}]/u.test(line.text) && line.text.trim().length <= 40),
+    lines.filter(
+      (line) =>
+        /[\p{L}\p{N}]/u.test(line.text) && line.text.trim().length <= 40,
+    ),
   );
   const columns =
-    size?.columns ?? countSteps(labels.map((l) => l.x + l.width / 2), width);
+    size?.columns ??
+    countSteps(
+      labels.map((l) => l.x + l.width / 2),
+      width,
+    );
   const rows =
-    size?.rows ?? countSteps(labels.map((l) => l.y + l.height / 2), height);
+    size?.rows ??
+    countSteps(
+      labels.map((l) => l.y + l.height / 2),
+      height,
+    );
   const cells: string[] = Array(rows * columns).fill("");
   // Top to bottom: the first text in a cell is its label; anything lower is
   // writing inside the picture (a STOP sign, a clock face).
   for (const label of labels.sort((a, b) => a.y - b.y)) {
-    const column = Math.min(columns - 1, Math.max(0, Math.floor(((label.x + label.width / 2) / width) * columns)));
-    const row = Math.min(rows - 1, Math.max(0, Math.floor(((label.y + label.height / 2) / height) * rows)));
+    const column = Math.min(
+      columns - 1,
+      Math.max(0, Math.floor(((label.x + label.width / 2) / width) * columns)),
+    );
+    const row = Math.min(
+      rows - 1,
+      Math.max(0, Math.floor(((label.y + label.height / 2) / height) * rows)),
+    );
     cells[row * columns + column] ||= label.text.trim().replace(/\s+/g, " ");
   }
   return { rows, columns, labels: cells };
