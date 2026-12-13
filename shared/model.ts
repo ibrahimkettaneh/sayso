@@ -8,6 +8,9 @@ export const DEFAULT_SETTINGS: Settings = {
   accessToken: "",
   voice: "device",
   rate: 1,
+  pitch: 1,
+  holdMs: 0,
+  repeatGapMs: 0,
   speakOnTap: true,
   quickReplies: {},
   vocabulary: "communikate20",
@@ -30,6 +33,21 @@ export const DEFAULT_PHRASES: Phrase[] = [
   { id: "again", text: "Please say that again.", category: "Everyday" },
   { id: "break", text: "I need a break.", category: "Needs" },
   { id: "help", text: "I need help, please.", category: "Needs" },
+  // For when it is too much to build a sentence: one tap each.
+  { id: "loud", text: "It is too loud.", category: "Needs" },
+  { id: "bright", text: "It is too bright.", category: "Needs" },
+  { id: "hurts", text: "Something hurts.", category: "Needs" },
+  { id: "toilet", text: "I need the toilet.", category: "Needs" },
+  { id: "space", text: "Please give me some space.", category: "Needs" },
+  { id: "stay", text: "Please stay with me.", category: "Needs" },
+  // Talking is for more than asking for things.
+  { id: "guess", text: "Guess what?", category: "Chat" },
+  { id: "tell", text: "I want to tell you something.", category: "Chat" },
+  { id: "ask", text: "I have a question.", category: "Chat" },
+  { id: "funny", text: "That is funny!", category: "Chat" },
+  { id: "like", text: "I like that.", category: "Chat" },
+  { id: "dislike", text: "I don't like that.", category: "Chat" },
+  { id: "change", text: "Can we talk about something else?", category: "Chat" },
 ];
 
 export const MAX_MY_WORDS = 120;
@@ -74,6 +92,9 @@ export function readSaved(value: string): {
         typeof s?.rate === "number" && s.rate >= 0.5 && s.rate <= 2
           ? s.rate
           : 1,
+      pitch: numberIn(s?.pitch, 0.5, 2, 1),
+      holdMs: numberIn(s?.holdMs, 0, 2000, 0),
+      repeatGapMs: numberIn(s?.repeatGapMs, 0, 5000, 0),
       speakOnTap: s?.speakOnTap !== false,
       quickReplies: readQuickOverrides(s?.quickReplies),
       // The app checks the key against the bundled sets before using it.
@@ -93,6 +114,14 @@ export function readSaved(value: string): {
     myBoard: readMyBoard(saved.myBoard),
   };
 }
+
+const numberIn = (
+  value: unknown,
+  min: number,
+  max: number,
+  fallback: number,
+) =>
+  typeof value === "number" && value >= min && value <= max ? value : fallback;
 
 /** A bare file name, so a stored value can never point outside our folder. */
 export function isPhotoName(value: unknown): boolean {

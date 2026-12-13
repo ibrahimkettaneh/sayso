@@ -286,6 +286,7 @@ export function useAAC(heldPhotoUrls: ReadonlySet<string>) {
         text,
         ...(id ? { id } : {}),
         rate: settings.rate,
+        pitch: settings.pitch,
         preview: true,
         current: op.current,
         done: () => setSpeaking(false),
@@ -296,7 +297,7 @@ export function useAAC(heldPhotoUrls: ReadonlySet<string>) {
         },
       });
     },
-    [beginSpeech, settings.rate],
+    [beginSpeech, settings.rate, settings.pitch],
   );
 
   const speak = useCallback(
@@ -315,6 +316,7 @@ export function useAAC(heldPhotoUrls: ReadonlySet<string>) {
           text: message,
           ...(settings.deviceVoiceId ? { id: settings.deviceVoiceId } : {}),
           rate: settings.rate,
+          pitch: settings.pitch,
           current: op.current,
           done,
           notice: setError,

@@ -1,4 +1,6 @@
 import {
+  createContext,
+  useContext,
   useEffect,
   useLayoutEffect,
   useRef,
@@ -32,6 +34,13 @@ declare module "react" {
 /** Where a tile's picture is: a bundled symbol, by its id. */
 export const symbolUrl = (id: string) => `symbols/${id}.png`;
 
+/** How the person's taps should be read (Settings → Touch). */
+export type Touch = { holdMs: number; repeatGapMs: number };
+export const TouchContext = createContext<Touch>({ holdMs: 0, repeatGapMs: 0 });
+// When a tile last counted, across all tiles: after a folder opens, a second
+// accidental tap lands on a different tile in the same place.
+let lastTile = 0;
+
 type PressProps = Omit<
   ButtonHTMLAttributes<HTMLButtonElement>,
   "onClick" | "type"
@@ -40,6 +49,8 @@ type PressProps = Omit<
   /** Holding still for `holdMs` does this instead of `onPress`. */
   onLongPress?: (() => void) | undefined;
   holdMs?: number;
+  /** A button the person talks with. It follows their touch settings. */
+  tile?: boolean;
 };
 
 /** A real button that can also tell a tap from a hold, with finger, mouse or keyboard. */
@@ -47,38 +58,79 @@ export function Press({
   onPress,
   onLongPress,
   holdMs = 800,
+  tile = false,
   className,
   ...props
 }: PressProps) {
+  const touch = useContext(TouchContext);
+  const wait = tile ? touch.holdMs : 0;
+  const gap = tile ? touch.repeatGapMs : 0;
+  const button = useRef<HTMLButtonElement>(null);
   const timer = useRef<number | undefined>(undefined);
+  const armTimer = useRef<number | undefined>(undefined);
   const held = useRef(false);
-  const clear = () => window.clearTimeout(timer.current);
+  const down = useRef<number | undefined>(undefined);
+  const heldFor = useRef<number | undefined>(undefined);
+  const clear = () => {
+    window.clearTimeout(timer.current);
+    window.clearTimeout(armTimer.current);
+    delete button.current?.dataset.armed;
+  };
+  const lift = () => {
+    if (down.current !== undefined)
+      heldFor.current = performance.now() - down.current;
+    down.current = undefined;
+    clear();
+  };
+  const cancel = () => {
+    down.current = undefined;
+    clear();
+  };
   useEffect(() => clear, []);
   return (
     <button
+      ref={button}
       type="button"
       className={cn(focusRing, className)}
       {...props}
-      {...(onLongPress
+      {...(onLongPress || wait
         ? {
             onPointerDown: () => {
               held.current = false;
+              heldFor.current = undefined;
+              down.current = performance.now();
               clear();
-              timer.current = window.setTimeout(() => {
-                held.current = true;
-                onLongPress();
-              }, holdMs);
+              if (onLongPress)
+                timer.current = window.setTimeout(() => {
+                  held.current = true;
+                  onLongPress();
+                }, holdMs);
+              // Show the moment the tile will count, so they know when to lift.
+              if (wait)
+                armTimer.current = window.setTimeout(() => {
+                  if (button.current) button.current.dataset.armed = "";
+                }, wait);
             },
-            onPointerUp: clear,
-            onPointerLeave: clear,
-            onPointerCancel: clear,
+            onPointerUp: lift,
+            onPointerLeave: cancel,
+            onPointerCancel: cancel,
             onContextMenu: (event) => event.preventDefault(),
           }
         : {})}
       onClick={() => {
+        const touched = heldFor.current;
+        heldFor.current = undefined;
         // The release after a hold is not a tap.
-        if (held.current) held.current = false;
-        else onPress?.();
+        if (held.current) {
+          held.current = false;
+          return;
+        }
+        // Too brief a touch is a brush, not a choice. (The keyboard has no touch time.)
+        if (wait && touched !== undefined && touched < wait) return;
+        const now = performance.now();
+        if (gap && now - lastTile < gap) return;
+        if (tile) lastTile = now;
+        onPress?.();
       }}
     />
   );
@@ -301,6 +353,7 @@ export function Chip({
 }) {
   return (
     <Press
+      tile
       className={cn(
         "flex h-11 flex-none items-center gap-1.5 rounded-lg border-2 border-[#444] bg-white px-2 active:opacity-50",
         className,

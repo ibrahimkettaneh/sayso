@@ -111,8 +111,18 @@ opens a page. It never says anything.
 
 **Small things that add up.** Change *go* to *went* in one tap. Fix one word in
 the middle of a message without starting over. Show the message full screen in
-a noisy room. Add your own people, places and foods with photos from the
-phone. Save personal words, photos, phrases and quick answers to a backup file.
+a noisy room, and turn it round for someone sitting opposite. Send a message
+they built as a text, through the phone's own share sheet. Add your own
+people, places and foods with photos from the phone. Save personal words,
+photos, phrases and quick answers to a backup file.
+
+**Made for hands and days that are not always steady** (new, in the browser
+version). The screen stays on while a message is being built. A half-built
+message comes back if the phone reloads the page. Two touch settings ignore a
+tile that was only brushed, or a second tap that came by accident. The voice
+can be made deeper or lighter. And there are ready phrases for when building a
+sentence is too much, such as "It is too loud" and "Something hurts", next to
+ones for plain conversation, such as "Guess what?".
 
 **And a paper copy.** [The same board as a printable PDF](print/communikate20-communication-book.pdf),
 for when there is no phone at all.
@@ -166,7 +176,8 @@ You should hear this from us first.
   to the Home Screen. It cannot write NFC stickers there. See
   [where it runs](#where-it-runs-today).
 - **Not finished.** The browser version was rebuilt in 0.10 to be the main
-  version. We have tested it in the Safari engine at iPhone size on a
+  version, and the touch settings, send as text and keeping the screen on are
+  new in 0.11. We have tested it in the Safari engine at iPhone size on a
   computer, and not yet on a real iPhone, so the voice and the microphone
   there are still to be confirmed. Listening works in English only, and has
   been tested with typed sentences and on an emulator, not yet in a noisy

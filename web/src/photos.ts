@@ -66,6 +66,9 @@ export async function initPhotos() {
 
 /** The address a stored photo can be shown from. */
 export const photoUrl = (photo: string) => urls.get(photo) ?? "";
+/** The saved photo shown at this address, if it is one. */
+export const photoName = (url: string) =>
+  [...urls].find(([, value]) => value === url)?.[0];
 /** A saved photo's name, or a picture that has only just been picked or drawn. */
 export const pictureUrl = (photo: string) =>
   photo.includes("/") ? photo : photoUrl(photo);

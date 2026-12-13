@@ -133,6 +133,12 @@ select {
   }
 }
 
+/* With "hold before a tile counts" on: the tile shows the moment it will count. */
+button[data-armed] {
+  outline: 4px solid #1649a5;
+  outline-offset: -4px;
+}
+
 /* The control bar keeps every button on one line: on a narrow phone they give up width, not their place. */
 .bar > button {
   flex: 0 1 3rem;

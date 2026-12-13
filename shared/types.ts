@@ -5,6 +5,12 @@ export type Settings = {
   /** Omit to follow the system's default speech voice. */
   deviceVoiceId?: string | undefined;
   rate: number;
+  /** How high the device voice speaks; 1 is the voice's own pitch. */
+  pitch: number;
+  /** A tile counts only once it has been held this long, in ms. 0 is an ordinary tap. */
+  holdMs: number;
+  /** After a tile counts, further taps are ignored for this long, in ms. 0 is off. */
+  repeatGapMs: number;
   speakOnTap: boolean;
   quickReplies: QuickOverrides;
   /** Key into the sets in shared/data: which vocabulary the board shows. */

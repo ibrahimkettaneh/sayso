@@ -9,6 +9,7 @@ export type DeviceVoice = {
 };
 export type SpeakOptions = {
   rate: number;
+  pitch?: number;
   voice?: string;
   onDone(): void;
   onStopped(): void;
@@ -106,6 +107,7 @@ export async function playDeviceVoice(
   options: {
     text: string;
     rate: number;
+    pitch?: number;
     id?: string;
     preview?: boolean;
     current: () => boolean;
@@ -114,7 +116,7 @@ export async function playDeviceVoice(
     fail: (message: string) => void;
   },
 ) {
-  const { text, rate, preview, current, done, notice, fail } = options;
+  const { text, rate, pitch, preview, current, done, notice, fail } = options;
   let id = options.id;
   if (id || preview) {
     let voices: DeviceVoice[];
@@ -137,7 +139,9 @@ export async function playDeviceVoice(
     if (preview && !id && voices.some((v) => v.localService !== undefined)) {
       const defaultVoice = voices.find((v) => v.isDefault);
       if (defaultVoice?.localService !== true) {
-        return fail("Choose a local voice to preview. The browser could not confirm a local system default.");
+        return fail(
+          "Choose a local voice to preview. The browser could not confirm a local system default.",
+        );
       }
       id = defaultVoice.identifier;
     }
@@ -169,6 +173,7 @@ export async function playDeviceVoice(
     try {
       engine.speak(text, {
         rate,
+        ...(pitch === undefined ? {} : { pitch }),
         ...(voice ? { voice } : {}),
         onDone: finish,
         onStopped: finish,

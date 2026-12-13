@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { AudioLines, Check, LayoutGrid, Volume2, X } from "lucide-react";
 import { sets, type VocabularySet } from "../../../shared/data";
 import { canListen } from "../listen";
@@ -10,10 +10,64 @@ import { StickerMaker } from "./sticker-maker";
 import { VocabularyBackup } from "./vocabulary-backup";
 
 const RATES = [
-  { rate: 0.8, label: "Slower" },
-  { rate: 1, label: "Natural" },
-  { rate: 1.2, label: "Faster" },
+  { value: 0.8, label: "Slower" },
+  { value: 1, label: "Natural" },
+  { value: 1.2, label: "Faster" },
 ] as const;
+const PITCHES = [
+  { value: 0.8, label: "Lower" },
+  { value: 1, label: "Natural" },
+  { value: 1.25, label: "Higher" },
+] as const;
+const HOLDS = [
+  { value: 0, label: "Off" },
+  { value: 200, label: "0.2 s" },
+  { value: 400, label: "0.4 s" },
+] as const;
+const GAPS = [
+  { value: 0, label: "Off" },
+  { value: 300, label: "0.3 s" },
+  { value: 600, label: "0.6 s" },
+  { value: 1000, label: "1 s" },
+] as const;
+
+/** One setting chosen from a short row of buttons. */
+function Choice<T extends number>({
+  title,
+  options,
+  value,
+  onChange,
+  children,
+}: {
+  title: string;
+  options: readonly { value: T; label: string }[];
+  value: number;
+  onChange(value: T): void;
+  children?: ReactNode;
+}) {
+  return (
+    <section>
+      <h3 className="mb-3 font-semibold text-[#31513d]">{title}</h3>
+      <div role="group" aria-label={title} className="flex gap-2">
+        {options.map((option) => (
+          <Button
+            key={option.value}
+            className="flex-1 px-2 text-sm"
+            variant={value === option.value ? "secondary" : "outline"}
+            aria-pressed={value === option.value}
+            onPress={() => onChange(option.value)}
+          >
+            {option.label}
+          </Button>
+        ))}
+      </div>
+      {children && (
+        <p className="mt-2 text-xs leading-5 text-[#65705f]">{children}</p>
+      )}
+    </section>
+  );
+}
+
 const VOICES = [
   ["device", "Device", Volume2],
   ["drama", "Drama 3", AudioLines],
@@ -157,6 +211,12 @@ export function Settings({
                 ? "Drama 3 is not connected yet, so the device voice is being used. Turn on the cloud voice below."
                 : "Device uses the voices already on this phone or computer. Drama 3 sends each message to Fish Audio through your server, and falls back to the device voice if that fails."}
             </p>
+            {apple && (
+              <p className="mt-2 text-xs leading-5 text-[#65705f]">
+                No sound? Turn the volume up with the side buttons, and check
+                the silent switch on the side of the iPhone.
+              </p>
+            )}
             {settings.voice === "device" && (
               <DeviceVoicePicker
                 value={settings.deviceVoiceId}
@@ -168,24 +228,42 @@ export function Settings({
             )}
           </section>
 
-          <section>
-            <h3 className="mb-3 font-semibold text-[#31513d]">Speaking pace</h3>
-            <div className="flex gap-2">
-              {RATES.map((item) => (
-                <Button
-                  key={item.rate}
-                  className="flex-1 px-2 text-sm"
-                  variant={
-                    settings.rate === item.rate ? "secondary" : "outline"
-                  }
-                  aria-pressed={settings.rate === item.rate}
-                  onPress={() => updateSettings({ rate: item.rate })}
-                >
-                  {item.label}
-                </Button>
-              ))}
-            </div>
-          </section>
+          <Choice
+            title="Speaking pace"
+            options={RATES}
+            value={settings.rate}
+            onChange={(rate) => updateSettings({ rate })}
+          />
+          <Choice
+            title="Voice pitch"
+            options={PITCHES}
+            value={settings.pitch}
+            onChange={(pitch) => updateSettings({ pitch })}
+          >
+            Makes the device voice sound deeper or lighter, so it can be more
+            their own. Preview it with the voice list above. The Drama 3 voice
+            is not changed.
+          </Choice>
+
+          <Choice
+            title="Hold a tile before it counts"
+            options={HOLDS}
+            value={settings.holdMs}
+            onChange={(holdMs) => updateSettings({ holdMs })}
+          >
+            For a hand that brushes tiles on the way to the right one. A touch
+            shorter than this is ignored, and the tile shows a blue edge when it
+            is ready to let go.
+          </Choice>
+          <Choice
+            title="Ignore a second tap for"
+            options={GAPS}
+            value={settings.repeatGapMs}
+            onChange={(repeatGapMs) => updateSettings({ repeatGapMs })}
+          >
+            For a hand that taps twice by accident. After a tile counts, taps on
+            any tile are ignored for this long.
+          </Choice>
 
           <SwitchRow
             title="Say each word when tapped"

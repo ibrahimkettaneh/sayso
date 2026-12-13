@@ -11,14 +11,19 @@ This is the full reference. For the short version, see the [README](../README.md
 - **Message strip:** tap the strip or **Speak** to say the whole message. The
   two small buttons remove the last word and clear the message; after a clear,
   the same button brings the message back.
-- **Edit message:** tap Edit beside the message strip, pick the item to change,
+- **Send as text** (web version): the share button beside the message strip
+  hands the message, as plain text, to the phone's own share sheet, for
+  Messages, mail or any other app. Sayso does not send anything itself, and
+  nothing is spoken.
+- **Edit message:** tap the pencil beside the message strip, pick the item to change,
   then choose a board or personal photo tile, type new words, or remove the item. Save
   applies the change while keeping the rest of the draft. Cancel keeps the
   original message. The correction is silent until the person chooses to speak.
 - **Quick answers:** Yes, No, Maybe, I don't know and Wait sit in the same row
   on every screen and speak at once without touching the message, so a
   question can be answered before the conversation moves on. Hold a quick
-  answer to show its words in large type. In Settings → Quick answers, set a
+  answer to show its words in large type. In the web version the large-type
+  card has **Turn it round**, for someone sitting opposite. In Settings → Quick answers, set a
   button's short label and the exact words it speaks, then choose Save answer.
   Use original loads that slot's original wording for review before saving.
 - **Fixed controls:** Home, Back, My phrases, My words, Keyboard, Show,
@@ -80,6 +85,21 @@ turns on Smarter ranking for Listening.
 
 My phrases are shown grouped under their categories (Everyday, Needs, and any
 category a saved phrase carries), so a growing phrase bank stays scannable.
+
+## Touch, for hands that brush or double-tap
+
+Under **Settings**, two settings change how a tap on a tile is read. Both are
+off to begin with.
+
+- **Hold a tile before it counts** (0.2 or 0.4 seconds): a touch shorter than
+  that is ignored, so tiles brushed on the way to the right one do nothing.
+  The tile shows a blue edge when it is ready to let go.
+- **Ignore a second tap for** (0.3, 0.6 or 1 second): after a tile counts,
+  taps on any tile are ignored for that long, so an accidental double tap adds
+  one word, not two.
+
+They apply to the tiles, quick answers, suggestions, phrases and your own
+words, and not to the buttons in Settings.
 
 ## Give a clue or show a silent card
 
@@ -161,7 +181,16 @@ Safari, tap Share, then **Add to Home Screen**. It then opens full screen from
 its own icon. Open it once with the internet on; after the pictures have
 downloaded in the background it also opens with the internet off.
 
-- **Voice.** Speech uses the voices on the device. On an iPhone, more voices
+- **The screen stays on** while Sayso is in use, and for five minutes after
+  the last touch, so it does not lock in the middle of a slow message. After
+  that the phone's own Auto-Lock applies again. To keep the phone on Sayso
+  itself, use the iPhone's Guided Access (Settings, Accessibility).
+- **A message is not lost when the page reloads.** An iPhone reloads a page it
+  has put in the background. The message being built, the typed text, the
+  page they were on and what was said recently come back. They are forgotten
+  when Sayso is closed.
+- **Voice.** Speech uses the voices on the device. **Voice pitch** in Settings
+  makes the chosen voice deeper or lighter. On an iPhone, more voices
   can be added in the iPhone's Settings under Accessibility, Spoken Content,
   Voices, and then chosen in Sayso's Settings. If nothing is heard, check the
   volume and the silent switch.

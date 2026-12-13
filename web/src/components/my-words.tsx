@@ -165,6 +165,7 @@ export function MyWords({
               if (!word) return <div key={i} />;
               return (
                 <Press
+                  tile={!editing}
                   key={word.id}
                   aria-label={editing ? `Change ${word.label}` : word.label}
                   onPress={() =>

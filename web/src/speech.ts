@@ -21,7 +21,18 @@ const describe = (voice: SpeechSynthesisVoice): DeviceVoice => ({
   isDefault: voice.default,
 });
 
+// A voice must not be silenced by the switch that silences ringtones. Where
+// Safari lets a page say what kind of sound it makes, call it playback, the
+// kind that switch leaves alone.
+type AudioSessionNavigator = Navigator & { audioSession?: { type: string } };
+
 export function unlockSpeech() {
+  try {
+    const session = (navigator as AudioSessionNavigator).audioSession;
+    if (session) session.type = "playback";
+  } catch {
+    // An older Safari: the hint is simply not available.
+  }
   if (!synth) return;
   const blank = new SpeechSynthesisUtterance(" ");
   blank.volume = 0;
@@ -62,6 +73,7 @@ export const deviceSpeech: SpeechEngine = {
       utterance.lang = voice.lang;
     }
     utterance.rate = options.rate;
+    if (options.pitch !== undefined) utterance.pitch = options.pitch;
     const mine = () => current === utterance;
     utterance.onstart = () => {
       if (mine()) options.onStart();

@@ -16,6 +16,42 @@ addEventListener("keydown", unlock, true);
 // Without a touch listener on the page, iPhone Safari never shows a button as pressed.
 addEventListener("touchstart", () => {}, { passive: true });
 
+// An iPhone locks its screen after thirty seconds without a touch. Someone
+// building a message slowly, or holding the board up while they are asked a
+// question, must not have it go dark. So the screen is kept on while Sayso is
+// in use, and for five minutes after the last touch; then the phone's own
+// lock takes over again, so a phone left on a table does not run flat.
+const AWAKE_AFTER_TOUCH_MS = 5 * 60_000;
+let awake: WakeLockSentinel | undefined;
+let asking = false;
+let idle: number | undefined;
+const stayAwake = () => {
+  window.clearTimeout(idle);
+  idle = window.setTimeout(() => {
+    void awake?.release().catch(() => {});
+    awake = undefined;
+  }, AWAKE_AFTER_TOUCH_MS);
+  if (awake || asking || document.hidden || !("wakeLock" in navigator)) return;
+  asking = true;
+  navigator.wakeLock
+    .request("screen")
+    .then((sentinel) => {
+      awake = sentinel;
+      // The browser lets go whenever the page is hidden; ask again on return.
+      sentinel.addEventListener("release", () => {
+        if (awake === sentinel) awake = undefined;
+      });
+    })
+    .catch(() => {})
+    .finally(() => {
+      asking = false;
+    });
+};
+addEventListener("pointerdown", stayAwake, true);
+addEventListener("keydown", stayAwake, true);
+document.addEventListener("visibilitychange", stayAwake);
+stayAwake();
+
 // The iPhone keyboard covers the bottom of the page without resizing it.
 // Track what is really visible so the app can fit itself above the keyboard.
 const viewport = window.visualViewport;
